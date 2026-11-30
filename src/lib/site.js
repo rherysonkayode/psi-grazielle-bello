@@ -12,8 +12,8 @@ export const PESSOA = {
 };
 
 export const CONTATO = {
-  telefone: "(21) 96954-1348",
-  telefoneE164: "+5521969541348",
+  telefone: "(21) 99835-2907",
+  telefoneE164: "+5521998352907",
   email: "psigraziellebello@gmail.com",
   instagram: "@psicologagraziellebello",
   cidade: "Rio de Janeiro",
@@ -23,7 +23,7 @@ export const CONTATO = {
 const MENSAGEM_WHATSAPP = "Olá, Grazielle! Vim pelo site e gostaria de agendar uma conversa.";
 
 export const LINKS = {
-  whatsapp: `https://wa.me/5521969541348?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`,
+  whatsapp: `https://wa.me/5521998352907?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`,
   instagram: "https://instagram.com/psicologagraziellebello",
   email: `mailto:${CONTATO.email}`,
   telefone: `tel:${CONTATO.telefoneE164}`,

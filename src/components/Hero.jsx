@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import { MessageCircle } from "lucide-react";
 import { Bolhas, Onda } from "./Decor";
 import { LINKS, PESSOA } from "@/lib/site";
@@ -7,7 +8,24 @@ import { LINKS, PESSOA } from "@/lib/site";
 // sem esperar o JavaScript — bom para a velocidade (LCP).
 const atraso = (s) => ({ "--d": `${s}s` });
 
+// Foto já recortada no formato em que aparece (4:5), em WebP e em dois tamanhos:
+// o celular baixa a de 400px em vez do JPEG inteiro de 1200px (~74 KB).
+// É o maior elemento da tela, então pesa direto no LCP.
+const FOTO = {
+  src: "/images/grazielle-retrato-640.webp",
+  srcSet: [400, 640].map((w) => `/images/grazielle-retrato-${w}.webp ${w}w`).join(", "),
+  sizes: "(min-width: 1024px) 470px, 384px",
+};
+
 export default function Hero() {
+  // Avisa o navegador logo no <head> para buscar a foto com prioridade alta
+  preload(FOTO.src, {
+    as: "image",
+    imageSrcSet: FOTO.srcSet,
+    imageSizes: FOTO.sizes,
+    fetchPriority: "high",
+  });
+
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-28 lg:pt-44 lg:pb-36">
       {/* Fundo suave, bolhas de aquário e os peixinhos da marca */}
@@ -53,11 +71,32 @@ export default function Hero() {
             <br className="hidden sm:block" /> é o primeiro passo.
           </h1>
 
-          <p className="entrar mt-7 text-lg leading-relaxed text-azul-profundo/90 max-w-lg" style={atraso(0.18)}>
-            Acompanho crianças, adolescentes e adultos: desenvolvimento infantil, TEA e TDAH, luto e as emoções do dia a
-            dia. Uno olhar clínico e pedagógico, com base em Análise do Comportamento Aplicada (ABA) e Terapia
-            Cognitivo-Comportamental, para cuidar de você e da sua família com clareza e acolhimento.
-          </p>
+          {/* Texto de apresentação (o mesmo do perfil no Psymeet) */}
+          <div
+            className="entrar mt-7 space-y-4 text-[17px] leading-relaxed text-azul-profundo/90 max-w-xl"
+            style={atraso(0.18)}
+          >
+            <p>
+              Sou psicóloga e acredito na potência da escuta sensível, do acolhimento e do cuidado com a saúde emocional.
+              Carrego comigo a ciência de que cada indivíduo tem a sua maneira de enxergar o mundo — uma visão única,
+              moldada por vivências, sentimentos e histórias.
+            </p>
+            <p>
+              Na psicoterapia, convido você a reavaliar suas experiências com leveza, consciência e gentileza, para que
+              juntos possamos construir caminhos mais saudáveis e autênticos. Acredito que cada ser humano carrega suas
+              próprias questões biopsicossociais, e por isso meu trabalho é guiado pelo respeito à singularidade de cada
+              pessoa.
+            </p>
+            <p>
+              Ofereço um espaço terapêutico seguro, acolhedor e voltado para o momento presente, onde você pode se
+              expressar livremente, sem julgamentos. Minha atuação é orientada pela Terapia Cognitivo-Comportamental
+              (TCC), uma abordagem que busca compreender e transformar pensamentos, emoções e comportamentos,
+              promovendo bem-estar e autoconhecimento.
+            </p>
+            <p>
+              Seja qual for o seu momento, estou aqui para caminhar ao seu lado, com empatia, presença e cuidado.
+            </p>
+          </div>
 
           <div className="entrar mt-10 flex flex-col sm:flex-row sm:items-center gap-5" style={atraso(0.3)}>
             <a
@@ -72,7 +111,7 @@ export default function Hero() {
 
             <div className="text-sm leading-tight text-cinza-azulado">
               <p className="font-semibold text-azul-profundo-dark">{PESSOA.nomeCompleto}</p>
-              <p>Online e presencial no Rio de Janeiro</p>
+              <p>Atendimento online</p>
             </div>
           </div>
         </div>
@@ -81,13 +120,16 @@ export default function Hero() {
         <div className="foto-entrar relative mx-auto w-full max-w-sm lg:max-w-none">
           <div className="absolute inset-0 translate-x-4 translate-y-5 bg-abobora/35 blob" />
           <div className="relative blob overflow-hidden border-[6px] border-off-white shadow-[0_30px_60px_-20px_rgba(53,108,125,0.35)]">
-            <Image
-              src="/images/grazielle-hero.jpg"
+            {/* eslint-disable-next-line @next/next/no-img-element -- site estático, sem otimizador de imagens */}
+            <img
+              src={FOTO.src}
+              srcSet={FOTO.srcSet}
+              sizes={FOTO.sizes}
               alt="Grazielle Bello, psicóloga, sorrindo, sentada num sofá"
-              width={1200}
-              height={801}
-              priority
-              sizes="(min-width: 1024px) 470px, 384px"
+              width={640}
+              height={800}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover aspect-[4/5]"
             />
           </div>

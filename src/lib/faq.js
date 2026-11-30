@@ -29,13 +29,7 @@ export const FAQ = [
     answer:
       "Tudo começa com uma mensagem pelo WhatsApp: você me conta brevemente o que está buscando e marcamos um encontro para nos conhecermos, entender a história — da criança ou a sua — e definir os próximos passos.",
   },
-  {
-    id: "tea-tdah",
-    label: "Atende TEA e TDAH?",
-    keywords: ["tea", "autis", "espectro", "tdah", "hiperativ", "desaten", "neurodiverg", "atraso", "nao fala"],
-    answer:
-      "Sim! Acompanho crianças e adolescentes com Transtorno do Espectro Autista, TDAH e outras formas de neurodivergência, unindo Análise do Comportamento Aplicada (ABA) e orientação às famílias.",
-  },
+
   {
     id: "luto",
     label: "Você atende luto?",
@@ -43,12 +37,13 @@ export const FAQ = [
     answer:
       "Sim. Acolho crianças, adolescentes e adultos que estão atravessando a perda de alguém importante, respeitando o tempo de cada um. Com as crianças, também oriento a família sobre como falar da perda de um jeito cuidadoso.",
   },
+
   {
-    id: "aba",
-    label: "O que é ABA?",
-    keywords: ["aba", "analise do comportamento", "comportamento aplicada", "abordagem", "metodo"],
+    id: "tcc",
+    label: "O que é TCC?",
+    keywords: ["tcc", "cognitivo", "comportamental", "abordagem", "metodo", "linha"],
     answer:
-      "A Análise do Comportamento Aplicada (ABA) é uma abordagem baseada em evidências que ajuda a desenvolver habilidades — como comunicação, autonomia e interação — a partir da rotina de cada criança, sempre com a família por perto.",
+      "A Terapia Cognitivo-Comportamental (TCC) é uma abordagem que busca compreender e transformar pensamentos, emoções e comportamentos, promovendo bem-estar e autoconhecimento. É a abordagem que orienta o meu trabalho.",
   },
   {
     id: "familia",
@@ -73,16 +68,16 @@ export const FAQ = [
   },
   {
     id: "modalidade",
-    label: "Online ou presencial?",
+    label: "Como é o atendimento online?",
     keywords: ["online", "presencial", "distanc", "video", "chamada", "remoto"],
-    answer: `Os dois. O atendimento online é feito por videochamada, e o presencial acontece no ${CONTATO.cidade}.`,
+    answer: "O atendimento é online, por videochamada. Assim você pode fazer a terapia de onde estiver, com o mesmo cuidado e sigilo.",
   },
   {
     id: "sigilo",
     label: "O que for conversado fica em sigilo?",
     keywords: ["sigilo", "segredo", "confidencial", "privacidade", "alguem vai saber"],
     answer:
-      "Sim. O sigilo é um dever ético da psicologia, garantido pelo Código de Ética Profissional do Psicólogo — vale para o atendimento online e presencial.",
+      "Sim. O sigilo é um dever ético da psicologia, garantido pelo Código de Ética Profissional do Psicólogo, e vale também para o atendimento online.",
   },
   {
     id: "valores",
@@ -96,7 +91,7 @@ export const FAQ = [
     label: "Onde é o atendimento?",
     naSecao: false,
     keywords: ["onde", "endereco", "bairro", "consultorio", "local", "fica", "zona"],
-    answer: `Atendo online e presencialmente no ${CONTATO.cidade}. Me chama no WhatsApp que te passo o endereço e os horários disponíveis.`,
+    answer: "O atendimento é online, por videochamada, então você pode estar onde for melhor para você. Me chama no WhatsApp que te passo os horários disponíveis.",
     cta: CTA_WHATSAPP,
   },
   {
@@ -120,7 +115,7 @@ export const FAQ = [
     label: "Qual a sua formação?",
     naSecao: false,
     keywords: ["quem e", "sobre voce", "formacao", "formada", "pedagogia", "psicologia", "crp", "registro", "pos-graduacao", "pos graduacao", "posgraduacao", "especializacao"],
-    answer: `Sou graduada em Psicologia pela UNISUAM, tenho pós-graduação em Análise do Comportamento Aplicada (ABA) e curso Pedagogia na UNICARIOCA. ${PESSOA.crp}.`,
+    answer: `Sou graduada em Psicologia pela UNISUAM e curso Pedagogia na UNICARIOCA. Minha atuação é orientada pela Terapia Cognitivo-Comportamental (TCC). ${PESSOA.crp}.`,
   },
   {
     id: "agendar",
@@ -142,7 +137,7 @@ export const FAQ = [
 
 export const FAQ_SECAO = FAQ.filter((f) => f.naSecao !== false);
 
-export const RESPOSTAS_RAPIDAS = ["primeira-consulta", "tea-tdah", "luto", "publico", "modalidade", "valores", "agendar"];
+export const RESPOSTAS_RAPIDAS = ["primeira-consulta", "tcc", "luto", "publico", "modalidade", "valores", "agendar"];
 
 const normalizar = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 

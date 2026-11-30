@@ -20,8 +20,8 @@ export default function Sobre() {
             muitas vezes, das equipes pedagógicas. Também acolho quem está atravessando o luto, em qualquer idade.
           </p>
           <p>
-            Com pós-graduação em Análise do Comportamento Aplicada (ABA) e experiência em Terapia Cognitivo-Comportamental,
-            meu trabalho une rigor técnico e escuta sensível: cada pessoa — e cada família — tem uma história própria, e é
+            Minha atuação é orientada pela Terapia Cognitivo-Comportamental (TCC), e meu trabalho une rigor técnico e
+            escuta sensível: cada pessoa — e cada família — tem uma história própria, e é
             a partir dela que construímos juntos o caminho.
           </p>
         </Revelar>
