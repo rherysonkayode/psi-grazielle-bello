@@ -1,11 +1,5 @@
-import { Brain, Users, GraduationCap, MessagesSquare, HeartHandshake } from "lucide-react";
+import { Users, GraduationCap, MessagesSquare, HeartHandshake } from "lucide-react";
 import Revelar from "./Revelar";
-
-const FEATURED = {
-  icon: Brain,
-  title: "Desenvolvimento infantil, TEA e TDAH",
-  text: "Acompanhamento de crianças e adolescentes com Transtorno do Espectro Autista, TDAH e outras formas de neurodivergência, com intervenções baseadas em evidências e adaptadas à rotina de cada família.",
-};
 
 const ITEMS = [
   {
@@ -36,24 +30,11 @@ export default function Atuacao() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Revelar>
           <h2 className="font-display text-3xl lg:text-4xl leading-tight text-azul-profundo-dark max-w-md">
-            Como posso apoiar você e sua família
+            Como posso caminhar ao seu lado
           </h2>
         </Revelar>
 
-        <Revelar
-          atraso={0.1}
-          className="cartao mt-14 rounded-[28px] bg-off-white border border-azul-serenity/60 p-9 lg:p-11 grid lg:grid-cols-[0.9fr_1.1fr] gap-7 items-start"
-        >
-          <div className="flex items-center gap-4">
-            <span className="cartao-icone inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-azul-profundo-dark text-off-white">
-              <FEATURED.icon size={24} strokeWidth={1.8} />
-            </span>
-            <h3 className="font-display text-2xl leading-snug text-azul-profundo-dark">{FEATURED.title}</h3>
-          </div>
-          <p className="text-[16px] leading-relaxed text-azul-profundo/85">{FEATURED.text}</p>
-        </Revelar>
-
-        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ITEMS.map(({ icon: Icon, title, text }, i) => (
             <Revelar key={title} atraso={0.08 * i}>
               {/* O "levantar" fica num elemento próprio para não brigar com a transição de entrada */}

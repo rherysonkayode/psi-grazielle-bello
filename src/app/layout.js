@@ -14,15 +14,21 @@ const body = Nunito_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const TITLE = "Grazielle Bello | Psicóloga — TEA, TDAH, desenvolvimento infantil e luto";
+// Título com até ~60 caracteres e descrição com até ~155: é o que o Google mostra
+// inteiro no resultado da busca, sem cortar com "...". A mesma dupla aparece na
+// prévia do link no WhatsApp, Instagram e outras redes.
+const TITLE = "Psicóloga online com TCC | Grazielle Bello";
 const DESCRIPTION =
-  "Atendimento psicológico para crianças, adolescentes e adultos: TEA, TDAH, desenvolvimento infantil e luto, com base em ABA e Terapia Cognitivo-Comportamental. Online e presencial no Rio de Janeiro. Grazielle Bello, CRP 05/81229.";
+  "Psicoterapia online com Terapia Cognitivo-Comportamental: um espaço seguro e acolhedor para cuidar da sua saúde emocional. Grazielle Bello, CRP 05/81229.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },
+  applicationName: "Grazielle Bello — Psicóloga",
+  authors: [{ name: "Grazielle Bello", url: SITE_URL }],
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     locale: "pt_BR",

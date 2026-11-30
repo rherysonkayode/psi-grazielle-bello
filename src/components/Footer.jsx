@@ -29,7 +29,7 @@ export default function Footer() {
             <p className="font-display text-2xl text-off-white">{PESSOA.nome}</p>
           </div>
           <p className="mt-2 text-off-white/70 max-w-sm leading-relaxed">
-            Psicóloga: desenvolvimento infantil, TEA, TDAH, luto e Análise do Comportamento Aplicada.
+            Psicóloga: Terapia Cognitivo-Comportamental, luto e saúde emocional. Atendimento online.
           </p>
           <p className="mt-4 text-sm text-off-white/60">{PESSOA.crp}</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-off-white/60">
@@ -54,7 +54,7 @@ export default function Footer() {
           ))}
           <p className="flex min-h-11 items-center gap-3 text-off-white/70">
             <MapPin size={18} strokeWidth={1.8} className="shrink-0" />
-            {CONTATO.cidade}, {CONTATO.uf} — atendimento online e presencial
+            {CONTATO.cidade}, {CONTATO.uf} — atendimento online
           </p>
         </div>
       </div>

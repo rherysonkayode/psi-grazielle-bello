@@ -15,25 +15,32 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#site`,
+      url: SITE_URL,
+      name: `${PESSOA.nome} — Psicóloga`,
+      inLanguage: "pt-BR",
+    },
+    {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#atendimento`,
       name: `${PESSOA.nome} — Psicóloga`,
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image.jpg`,
       description:
-        "Atendimento psicológico para crianças, adolescentes e adultos, com base em Análise do Comportamento Aplicada (ABA) e Terapia Cognitivo-Comportamental: TEA, TDAH, desenvolvimento infantil e luto. Online e presencial no Rio de Janeiro.",
+        "Psicoterapia online com Terapia Cognitivo-Comportamental (TCC): um espaço seguro e acolhedor para cuidar da saúde emocional, do luto e das questões do dia a dia.",
       telephone: CONTATO.telefoneE164,
       email: CONTATO.email,
-      areaServed: [
-        { "@type": "City", name: CONTATO.cidade },
-        { "@type": "Country", name: "Brasil" },
-      ],
+      areaServed: { "@type": "Country", name: "Brasil" },
+      availableChannel: {
+        "@type": "ServiceChannel",
+        name: "Atendimento online por videochamada",
+        serviceUrl: LINKS.whatsapp,
+      },
       knowsAbout: [
-        "Transtorno do Espectro Autista (TEA)",
-        "TDAH",
-        "Análise do Comportamento Aplicada (ABA)",
         "Terapia Cognitivo-Comportamental",
-        "Desenvolvimento infantil",
+        "Psicoterapia online",
+        "Saúde emocional",
         "Luto",
         "Orientação a pais",
       ],

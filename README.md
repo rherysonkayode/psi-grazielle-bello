@@ -36,11 +36,11 @@ Nos dois casos, cada `git push` na `main` publica automaticamente.
 |---|---|
 | Nome, CRP, telefone, e-mail, Instagram, cidade, domínio | `src/lib/site.js` |
 | Perguntas frequentes (seção "Dúvidas" **e** assistente) | `src/lib/faq.js` (`naSecao: false` = só no assistente) |
-| Áreas de atuação (TEA/TDAH, luto, pais, escolas, TCC) | `src/components/Atuacao.jsx` |
+| Áreas de atuação (luto, pais, escolas, TCC) | `src/components/Atuacao.jsx` |
 | Texto "Sobre" | `src/components/Sobre.jsx` |
 | Formação e trajetória | `src/components/Formacao.jsx` |
 | Cores e fontes | `src/app/globals.css` e `src/app/layout.js` |
-| Foto e logo | `public/images/` |
+| Foto e logo | `public/images/` (foto do topo em WebP: `grazielle-retrato-400/640.webp`, recortadas de `grazielle-hero.jpg`) |
 | Imagem de compartilhamento (redes e WhatsApp) | `src/app/opengraph-image.jpg` e `twitter-image.jpg` |
 
 ## Estrutura da página
